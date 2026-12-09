@@ -1,0 +1,16 @@
+# Python 虛擬環境與快取
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 原始 PDF 及逐頁提取暫存文字（依設定不納入版本控制）
+pdfs/
+extracted_text/
+
+# 作業系統與編輯器暫存檔
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

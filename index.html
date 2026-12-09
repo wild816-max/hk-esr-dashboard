@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港中學外評報告（ESR）視覺化檢索系統</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #1e3a5f;
+      --accent-gold: #d97706;
+
+      --pos: #059669;
+      --pos-bg: #ecfdf5;
+      --pos-border: #a7f3d0;
+
+      --neg: #dc2626;
+      --neg-bg: #fef2f2;
+      --neg-border: #fecaca;
+
+      --req: #2563eb;
+      --req-bg: #eff6ff;
+      --req-border: #bfdbfe;
+
+      --dom-ne: #b91c1c;
+      --dom-ne-bg: #fef2f2;
+      --dom-nse: #0369a1;
+      --dom-nse-bg: #f0f9ff;
+      --dom-cc: #b45309;
+      --dom-cc-bg: #fffbeb;
+
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+      color: #fff;
+      padding: 24px 28px 20px;
+      border-bottom: 3px solid var(--accent-gold);
+    }
+
+    .hero-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-title h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .btn-light:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .btn-gold {
+      background: var(--accent-gold);
+      color: #fff;
+    }
+    .btn-gold:hover { background: #b45309; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-color: var(--ink-muted);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    /* Quick Presets Bar */
+    .presets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .presets-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .preset-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--navy-700);
+      color: var(--navy-700);
+      background: #f1f5f9;
+    }
+
+    .preset-btn.active {
+      background: var(--navy-700);
+      color: #fff;
+      border-color: var(--navy-700);
+    }
+
+    /* Filter Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .filter-top-row {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1.2fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .filter-top-row { grid-template-columns: 1fr; }
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-input, .select-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+
+    .search-input { padding-right: 34px; }
+
+    .search-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--navy-700);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 2px 6px;
+      display: none;
+    }
+
+    .search-clear.visible { display: block; }
+
+    .seg-control {
+      display: flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+
+    .seg-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      border-right: 1px solid var(--border);
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .seg-btn:last-child { border-right: none; }
+    .seg-btn.active {
+      background: var(--navy-700);
+      color: #fff;
+    }
+
+    .chip-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 10px 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .chip-row-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .chip-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      min-width: 82px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+
+    .chip:hover {
+      border-color: var(--ink-muted);
+      background: var(--surface-soft);
+    }
+
+    .chip .cnt {
+      font-size: 0.74rem;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    /* Active chip semantic colors */
+    .chip.active-pos { background: var(--pos); color: #fff; border-color: var(--pos); }
+    .chip.active-neg { background: var(--neg); color: #fff; border-color: var(--neg); }
+    .chip.active-req { background: var(--req); color: #fff; border-color: var(--req); }
+    .chip.active-ne  { background: var(--dom-ne); color: #fff; border-color: var(--dom-ne); }
+    .chip.active-nse { background: var(--dom-nse); color: #fff; border-color: var(--dom-nse); }
+    .chip.active-cc  { background: var(--dom-cc); color: #fff; border-color: var(--dom-cc); }
+    .chip.active-tag { background: var(--navy-700); color: #fff; border-color: var(--navy-700); }
+
+    .chip[class*="active-"] .cnt {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+
+    .tag-mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .mode-pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .mode-pill.active {
+      background: var(--navy-700);
+      color: #fff;
+      border-color: var(--navy-700);
+    }
+
+    /* Active filter summary bar */
+    .active-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.82rem;
+    }
+    .active-bar.visible { display: flex; }
+
+    .active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e2e8f0;
+      color: var(--ink);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+    .active-pill button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--ink-secondary);
+      font-weight: 700;
+      padding: 0;
+      line-height: 1;
+    }
+    .active-pill button:hover { color: var(--neg); }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      border-left: 4px solid var(--navy-700);
+    }
+    .kpi-card.kpi-pos { border-left-color: var(--pos); }
+    .kpi-card.kpi-neg { border-left-color: var(--neg); }
+    .kpi-card.kpi-req { border-left-color: var(--req); }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    /* Charts Section */
+    .charts-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .charts-header h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1.15fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .charts-grid.hidden { display: none; }
+
+    @media (max-width: 1100px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .chart-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .chart-hint {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Stacked bar chart */
+    .stacked-row {
+      margin-bottom: 14px;
+    }
+    .stacked-row:last-child { margin-bottom: 0; }
+    .stacked-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .stacked-track {
+      height: 22px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+    }
+    .stacked-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      overflow: hidden;
+    }
+    .stacked-seg:hover { opacity: 0.85; }
+
+    /* Horizontal bar rows */
+    .hbar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .hbar-item {
+      display: grid;
+      grid-template-columns: 140px 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 3px 4px;
+      border-radius: 6px;
+      transition: background 0.12s;
+    }
+    .hbar-item:hover { background: var(--surface-soft); }
+    .hbar-item.selected { background: #e0f2fe; font-weight: 700; }
+
+    .hbar-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--ink-secondary);
+    }
+    .hbar-track {
+      height: 12px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .hbar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1e3a5f, #3b82f6);
+      transition: width 0.25s ease;
+    }
+    .hbar-fill.school-fill {
+      background: linear-gradient(90deg, #0f766e, #10b981);
+    }
+    .hbar-val {
+      text-align: right;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Results Toolbar */
+    .results-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .results-count {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .results-count span {
+      color: var(--navy-700);
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-controls select {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    /* Cards List */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    .record-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 4px solid var(--pos);
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .record-card:hover {
+      box-shadow: var(--shadow);
+    }
+    .record-card.type-neg { border-top-color: var(--neg); }
+    .record-card.type-req { border-top-color: var(--req); }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .school-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      cursor: pointer;
+    }
+    .school-btn:hover { color: var(--req); text-decoration: underline; }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-id { background: #f1f5f9; color: var(--ink-muted); font-family: ui-monospace, monospace; }
+    .badge-pos { background: var(--pos-bg); color: var(--pos); border: 1px solid var(--pos-border); }
+    .badge-neg { background: var(--neg-bg); color: var(--neg); border: 1px solid var(--neg-border); }
+    .badge-req { background: var(--req-bg); color: var(--req); border: 1px solid var(--req-border); }
+
+    .badge-ne  { background: var(--dom-ne-bg); color: var(--dom-ne); }
+    .badge-nse { background: var(--dom-nse-bg); color: var(--dom-nse); }
+    .badge-cc  { background: var(--dom-cc-bg); color: var(--dom-cc); }
+    .badge-iar { background: #f3e8ff; color: #7e22ce; }
+
+    .card-summary {
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      font-size: 0.73rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mini-tag:hover {
+      border-color: var(--navy-700);
+      color: var(--navy-700);
+    }
+
+    .evidence-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+    .evidence-box.collapsed .evidence-quote { display: none; }
+
+    .evidence-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .evidence-quote {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-strong);
+      color: var(--ink-muted);
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .link-btn {
+      border: none;
+      background: none;
+      color: var(--navy-700);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+      font-family: inherit;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* Table View */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+    }
+
+    tr:hover td { background: #f8fafc; }
+
+    /* Search Highlight */
+    mark {
+      background: #fef08a;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--ink-muted);
+    }
+    .empty-state h3 { margin: 0 0 8px; color: var(--ink); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy-900);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-title">
+        <h1>香港中學外評報告（ESR）視覺化檢索系統</h1>
+        <p class="hero-subtitle">
+          聚焦「國民教育・國家安全教育・中華文化」評核分析
+          <span class="hero-badge" id="datasetBadge">載入中...</span>
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-light" id="btnCopyAll" title="複製目前篩選出的摘要清單">複製篩選結果</button>
+        <button class="btn btn-light" id="btnExportMd" title="下載目前篩選結果為 Markdown 報告">匯出 Markdown</button>
+        <button class="btn btn-gold" id="btnExportCsv" title="下載目前篩選結果為 Excel 相容 CSV">匯出 CSV（Excel）</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Quick Presets -->
+    <section class="presets-bar" aria-label="快捷篩選情境">
+      <span class="presets-label">常用快捷篩選：</span>
+      <button class="preset-btn active" data-preset="all">全部資料</button>
+      <button class="preset-btn" data-preset="positive">正面評價（做得好）</button>
+      <button class="preset-btn" data-preset="negative">負面評價／改善建議</button>
+      <button class="preset-btn" data-preset="requirement">評核要求（教育局／校本）</button>
+      <button class="preset-btn" data-preset="culture">中華文化</button>
+      <button class="preset-btn" data-preset="classroom">課堂表現與學與教</button>
+      <button class="preset-btn" data-preset="flag">升旗禮與儀式教育</button>
+      <button class="preset-btn" data-preset="mainland">內地交流與姊妹學校</button>
+      <button class="preset-btn" data-preset="nse">國家安全教育</button>
+      <button class="preset-btn" data-preset="iar">教育局視學周年報告</button>
+    </section>
+
+    <!-- Multi-dimensional Filter Panel -->
+    <section class="panel" aria-label="多維度篩選控制台">
+      <div class="filter-top-row">
+        <div class="field-group">
+          <label for="searchInput">關鍵字搜尋（支援空白分隔多詞，如：升旗 課堂／非遺 專題）</label>
+          <div class="search-wrap">
+            <input type="text" id="searchInput" class="search-input" placeholder="輸入關鍵字搜尋摘要、原文證據或學校名稱..." />
+            <button type="button" id="btnClearSearch" class="search-clear" title="清除搜尋">✕</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>報告來源類型</label>
+          <div class="seg-control" id="sourceCategoryControl">
+            <button type="button" class="seg-btn active" data-cat="all">全部來源</button>
+            <button type="button" class="seg-btn" data-cat="個別中學外評報告">個別中學 (21)</button>
+            <button type="button" class="seg-btn" data-cat="教育局視學周年報告">教育局簡報 (3)</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="schoolSelect">指定學校／報告</label>
+          <select id="schoolSelect" class="select-input">
+            <option value="all">全部 24 份學校／報告</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Type & Domain Chips -->
+      <div class="chip-section">
+        <div class="chip-row-inline">
+          <span class="chip-title">評價類型：</span>
+          <div id="typeChips" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+        <div class="chip-row-inline">
+          <span class="chip-title">核心範疇：</span>
+          <div id="domainChips" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- Sub-theme Tag Chips -->
+      <div class="chip-section">
+        <div class="chip-row">
+          <span class="chip-title">教學場景／主題：</span>
+          <div id="tagChips" style="display:flex;flex-wrap:wrap;gap:7px;flex:1;"></div>
+          <div class="tag-mode-toggle" title="多選主題標籤時的比對邏輯">
+            <span>多標籤比對：</span>
+            <button type="button" class="mode-pill active" id="tagModeOr">符合任一 (OR)</button>
+            <button type="button" class="mode-pill" id="tagModeAnd">同時符合 (AND)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Filters Strip -->
+      <div class="active-bar" id="activeBar">
+        <span style="font-weight:700;color:var(--ink-secondary);">已套用篩選：</span>
+        <div id="activePills" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnResetAll" style="margin-left:auto;">重設全部條件</button>
+      </div>
+    </section>
+
+    <!-- KPI Summary -->
+    <section class="kpi-grid" aria-label="篩選結果統計指標">
+      <div class="kpi-card">
+        <div class="kpi-label">符合篩選紀錄數</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+        <div class="kpi-sub" id="kpiTotalSub">佔全部 211 筆的 0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">涵蓋學校／報告數</div>
+        <div class="kpi-value" id="kpiSchools">0</div>
+        <div class="kpi-sub" id="kpiSchoolsSub">共 24 份檔案</div>
+      </div>
+      <div class="kpi-card kpi-pos">
+        <div class="kpi-label">正面評價（做得好）</div>
+        <div class="kpi-value" id="kpiPos">0</div>
+        <div class="kpi-sub" id="kpiPosSub">佔篩選結果 0%</div>
+      </div>
+      <div class="kpi-card kpi-neg">
+        <div class="kpi-label">負面評價／建議 與 評核要求</div>
+        <div class="kpi-value" id="kpiNegReq">0 / 0</div>
+        <div class="kpi-sub" id="kpiNegReqSub">需改善之處 / 核心要求</div>
+      </div>
+    </section>
+
+    <!-- Interactive Charts -->
+    <section aria-label="互動視覺化統計圖表">
+      <div class="charts-header">
+        <h2>視覺化分佈總覽（點擊圖表長條可直接聯動篩選）</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="btnToggleCharts">隱藏圖表</button>
+      </div>
+      <div class="charts-grid" id="chartsGrid">
+        <!-- Chart 1: Domain x Type -->
+        <div class="chart-card">
+          <div class="chart-title-row">
+            <span class="chart-title">核心範疇 × 評價類型分佈</span>
+            <span class="chart-hint">點擊色塊篩選</span>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--pos)"></span>正面評價（做得好）</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--req)"></span>評核要求</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--neg)"></span>負面評價（做得不夠好）</span>
+          </div>
+          <div id="chartDomainType"></div>
+        </div>
+
+        <!-- Chart 2: Sub-themes -->
+        <div class="chart-card">
+          <div class="chart-title-row">
+            <span class="chart-title">教學場景／次主題分佈</span>
+            <span class="chart-hint">點擊切換主題</span>
+          </div>
+          <div class="hbar-list" id="chartTags"></div>
+        </div>
+
+        <!-- Chart 3: Schools -->
+        <div class="chart-card">
+          <div class="chart-title-row">
+            <span class="chart-title">學校／報告紀錄筆數</span>
+            <button type="button" class="link-btn" id="btnToggleAllSchools">顯示全部</button>
+          </div>
+          <div class="hbar-list" id="chartSchools"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Toolbar -->
+    <section aria-label="檢索結果列表">
+      <div class="results-toolbar">
+        <div class="results-count" id="resultsCount">顯示 <span>0</span> 筆紀錄</div>
+        <div class="toolbar-controls">
+          <select id="sortSelect" aria-label="排序方式">
+            <option value="id">預設順序（按編號）</option>
+            <option value="neg_first">負面評價與評核要求優先</option>
+            <option value="school">按學校名稱排序</option>
+            <option value="domain">按核心範疇排序</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" id="btnToggleEvidence">精簡模式（收合原文引句）</button>
+          <div class="seg-control" style="width:auto;">
+            <button type="button" class="seg-btn active" id="viewCardsBtn">卡片檢視</button>
+            <button type="button" class="seg-btn" id="viewTableBtn">表格檢視</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="resultsContainer"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">已複製</div>
+
+  <script src="dashboard_data.js"></script>
+  <script>
+    (function () {
+      const payload = window.ESR_DASHBOARD_DATA;
+      if (!payload || !Array.isArray(payload.records)) {
+        document.getElementById("resultsContainer").innerHTML =
+          '<div class="empty-state"><h3>無法載入資料檔</h3><p>請確認 <code>dashboard_data.js</code> 與 <code>index.html</code> 位於同一資料夾內，或重新執行 <code>build_dashboard.py</code>。</p></div>';
+        return;
+      }
+
+      const ALL_RECORDS = payload.records;
+      const TAG_ORDER = payload.tag_order || [];
+
+      const TYPE_META = [
+        { value: "做得好", label: "正面評價（做得好）", short: "正面評價", activeClass: "active-pos", badgeClass: "badge-pos", cardClass: "type-pos" },
+        { value: "做得不夠好", label: "負面評價／建議（做得不夠好）", short: "負面評價／建議", activeClass: "active-neg", badgeClass: "badge-neg", cardClass: "type-neg" },
+        { value: "評核要求", label: "評核要求", short: "評核要求", activeClass: "active-req", badgeClass: "badge-req", cardClass: "type-req" },
+      ];
+
+      const DOMAIN_META = [
+        { value: "國民教育", activeClass: "active-ne", badgeClass: "badge-ne" },
+        { value: "國家安全教育", activeClass: "active-nse", badgeClass: "badge-nse" },
+        { value: "中華文化", activeClass: "active-cc", badgeClass: "badge-cc" },
+      ];
+
+      const TYPE_MAP = Object.fromEntries(TYPE_META.map(m => [m.value, m]));
+      const DOMAIN_MAP = Object.fromEntries(DOMAIN_META.map(m => [m.value, m]));
+
+      // Application State
+      const state = {
+        search: "",
+        sourceCategory: "all",
+        school: "all",
+        types: new Set(),
+        domains: new Set(),
+        tags: new Set(),
+        tagMatchMode: "OR", // OR | AND
+        sortBy: "id",
+        viewMode: "cards", // cards | table
+        collapseEvidence: false,
+        showAllSchoolsChart: false,
+        chartsVisible: true,
+        activePreset: "all",
+      };
+
+      // DOM elements
+      const elBadge = document.getElementById("datasetBadge");
+      const elSearch = document.getElementById("searchInput");
+      const elClearSearch = document.getElementById("btnClearSearch");
+      const elSchoolSelect = document.getElementById("schoolSelect");
+      const elTypeChips = document.getElementById("typeChips");
+      const elDomainChips = document.getElementById("domainChips");
+      const elTagChips = document.getElementById("tagChips");
+      const elActiveBar = document.getElementById("activeBar");
+      const elActivePills = document.getElementById("activePills");
+      const elResultsContainer = document.getElementById("resultsContainer");
+      const elResultsCount = document.getElementById("resultsCount");
+      const elToast = document.getElementById("toast");
+
+      // Utilities
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function getSearchTerms() {
+        return state.search.trim().split(/\s+/).filter(Boolean);
+      }
+
+      function highlightText(text) {
+        let html = escapeHtml(text);
+        const terms = getSearchTerms();
+        if (!terms.length) return html;
+        const pattern = new RegExp("(" + terms.map(escapeRegExp).join("|") + ")", "gi");
+        return html.replace(pattern, "<mark>$1</mark>");
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => elToast.classList.remove("show"), 2200);
+      }
+
+      // Filtering engine (with optional excludeDimension for accurate dynamic counts)
+      function matchesFilters(rec, exclude = null) {
+        if (exclude !== "sourceCategory" && state.sourceCategory !== "all" && rec.source_category !== state.sourceCategory) {
+          return false;
+        }
+        if (exclude !== "school" && state.school !== "all" && rec.school !== state.school) {
+          return false;
+        }
+        if (exclude !== "types" && state.types.size > 0 && !state.types.has(rec.type)) {
+          return false;
+        }
+        if (exclude !== "domains" && state.domains.size > 0 && !state.domains.has(rec.domain)) {
+          return false;
+        }
+        if (exclude !== "tags" && state.tags.size > 0) {
+          const recTags = rec.tags || [];
+          if (state.tagMatchMode === "AND") {
+            for (const t of state.tags) {
+              if (!recTags.includes(t)) return false;
+            }
+          } else {
+            let any = false;
+            for (const t of state.tags) {
+              if (recTags.includes(t)) { any = true; break; }
+            }
+            if (!any) return false;
+          }
+        }
+        const terms = getSearchTerms();
+        if (terms.length > 0) {
+          const haystack = (rec.school + " " + rec.domain + " " + rec.type + " " + rec.summary + " " + rec.evidence + " " + (rec.tags || []).join(" ")).toLowerCase();
+          for (const term of terms) {
+            if (!haystack.includes(term.toLowerCase())) return false;
+          }
+        }
+        return true;
+      }
+
+      function getFilteredRecords() {
+        const list = ALL_RECORDS.filter(r => matchesFilters(r));
+        const typePriority = { "做得不夠好": 0, "評核要求": 1, "做得好": 2 };
+        const domainPriority = { "國民教育": 0, "國家安全教育": 1, "中華文化": 2 };
+
+        return list.sort((a, b) => {
+          if (state.sortBy === "neg_first") {
+            const diff = typePriority[a.type] - typePriority[b.type];
+            return diff !== 0 ? diff : a.id.localeCompare(b.id);
+          }
+          if (state.sortBy === "school") {
+            const diff = a.school.localeCompare(b.school, "zh-Hant-HK");
+            return diff !== 0 ? diff : a.id.localeCompare(b.id);
+          }
+          if (state.sortBy === "domain") {
+            const diff = domainPriority[a.domain] - domainPriority[b.domain];
+            return diff !== 0 ? diff : a.id.localeCompare(b.id);
+          }
+          return a.id.localeCompare(b.id);
+        });
+      }
+
+      // Initialize school dropdown & dataset badge
+      function initStaticUI() {
+        const schoolsCount = new Set(ALL_RECORDS.map(r => r.school)).size;
+        elBadge.textContent = `${schoolsCount} 份報告・${ALL_RECORDS.length} 筆紀錄`;
+
+        const schoolCounts = new Map();
+        for (const r of ALL_RECORDS) {
+          schoolCounts.set(r.school, (schoolCounts.get(r.school) || 0) + 1);
+        }
+
+        const schoolNames = Array.from(schoolCounts.keys());
+        schoolNames.forEach(name => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = `${name}（${schoolCounts.get(name)} 筆）`;
+          elSchoolSelect.appendChild(opt);
+        });
+      }
+
+      function renderFilterChips() {
+        // Type chips
+        const typeBase = ALL_RECORDS.filter(r => matchesFilters(r, "types"));
+        elTypeChips.innerHTML = TYPE_META.map(m => {
+          const count = typeBase.filter(r => r.type === m.value).length;
+          const active = state.types.has(m.value) ? m.activeClass : "";
+          return `<button type="button" class="chip ${active}" data-type="${escapeHtml(m.value)}">${escapeHtml(m.label)}<span class="cnt">${count}</span></button>`;
+        }).join("");
+
+        // Domain chips
+        const domainBase = ALL_RECORDS.filter(r => matchesFilters(r, "domains"));
+        elDomainChips.innerHTML = DOMAIN_META.map(m => {
+          const count = domainBase.filter(r => r.domain === m.value).length;
+          const active = state.domains.has(m.value) ? m.activeClass : "";
+          return `<button type="button" class="chip ${active}" data-domain="${escapeHtml(m.value)}">${escapeHtml(m.value)}<span class="cnt">${count}</span></button>`;
+        }).join("");
+
+        // Tag chips
+        const tagBase = ALL_RECORDS.filter(r => matchesFilters(r, "tags"));
+        elTagChips.innerHTML = TAG_ORDER.map(tag => {
+          const count = tagBase.filter(r => (r.tags || []).includes(tag)).length;
+          const active = state.tags.has(tag) ? "active-tag" : "";
+          return `<button type="button" class="chip ${active}" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}<span class="cnt">${count}</span></button>`;
+        }).join("");
+
+        // Active pills
+        const pills = [];
+        if (state.search.trim()) {
+          pills.push({ label: `搜尋：${state.search.trim()}`, action: () => { state.search = ""; elSearch.value = ""; } });
+        }
+        if (state.sourceCategory !== "all") {
+          pills.push({ label: `來源：${state.sourceCategory}`, action: () => { state.sourceCategory = "all"; } });
+        }
+        if (state.school !== "all") {
+          pills.push({ label: `學校：${state.school}`, action: () => { state.school = "all"; elSchoolSelect.value = "all"; } });
+        }
+        state.types.forEach(t => {
+          pills.push({ label: `評價：${TYPE_MAP[t].short}`, action: () => state.types.delete(t) });
+        });
+        state.domains.forEach(d => {
+          pills.push({ label: `範疇：${d}`, action: () => state.domains.delete(d) });
+        });
+        state.tags.forEach(tag => {
+          pills.push({ label: `主題：${tag}`, action: () => state.tags.delete(tag) });
+        });
+
+        elActiveBar.classList.toggle("visible", pills.length > 0);
+        elActivePills.innerHTML = "";
+        pills.forEach(p => {
+          const span = document.createElement("span");
+          span.className = "active-pill";
+          span.innerHTML = `${escapeHtml(p.label)} <button type="button" aria-label="移除條件">✕</button>`;
+          span.querySelector("button").addEventListener("click", () => {
+            p.action();
+            state.activePreset = "";
+            renderAll();
+          });
+          elActivePills.appendChild(span);
+        });
+
+        // Sync source category segment buttons
+        document.querySelectorAll("#sourceCategoryControl .seg-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.cat === state.sourceCategory);
+        });
+        // Sync preset buttons
+        document.querySelectorAll(".preset-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.preset === state.activePreset);
+        });
+        // Sync search clear button
+        elClearSearch.classList.toggle("visible", state.search.length > 0);
+      }
+
+      function renderKPIs(filtered) {
+        const total = filtered.length;
+        const pctAll = ALL_RECORDS.length ? ((total / ALL_RECORDS.length) * 100).toFixed(1) : "0.0";
+        const schoolSet = new Set(filtered.map(r => r.school));
+        const pos = filtered.filter(r => r.type === "做得好").length;
+        const neg = filtered.filter(r => r.type === "做得不夠好").length;
+        const req = filtered.filter(r => r.type === "評核要求").length;
+        const posPct = total ? ((pos / total) * 100).toFixed(1) : "0.0";
+
+        document.getElementById("kpiTotal").textContent = total;
+        document.getElementById("kpiTotalSub").textContent = `佔全部 ${ALL_RECORDS.length} 筆的 ${pctAll}%`;
+        document.getElementById("kpiSchools").textContent = schoolSet.size;
+        document.getElementById("kpiSchoolsSub").textContent = `涵蓋 ${schoolSet.size} / 24 份檔案`;
+        document.getElementById("kpiPos").textContent = pos;
+        document.getElementById("kpiPosSub").textContent = `佔篩選結果 ${posPct}%`;
+        document.getElementById("kpiNegReq").textContent = `${neg} / ${req}`;
+        document.getElementById("kpiNegReqSub").textContent = `負面建議 ${neg} 筆・評核要求 ${req} 筆`;
+      }
+
+      function renderCharts(filtered) {
+        // 1. Domain x Type stacked bars
+        const elDomType = document.getElementById("chartDomainType");
+        const maxDom = Math.max(1, ...DOMAIN_META.map(d => filtered.filter(r => r.domain === d.value).length));
+
+        elDomType.innerHTML = DOMAIN_META.map(d => {
+          const rows = filtered.filter(r => r.domain === d.value);
+          const pos = rows.filter(r => r.type === "做得好").length;
+          const req = rows.filter(r => r.type === "評核要求").length;
+          const neg = rows.filter(r => r.type === "做得不夠好").length;
+          const tot = rows.length;
+
+          const segHtml = [
+            { t: "做得好", c: pos, color: "var(--pos)" },
+            { t: "評核要求", c: req, color: "var(--req)" },
+            { t: "做得不夠好", c: neg, color: "var(--neg)" },
+          ].filter(s => s.c > 0).map(s => {
+            const w = (s.c / maxDom) * 100;
+            return `<div class="stacked-seg" style="width:${w}%;background:${s.color}" data-chart-domain="${escapeHtml(d.value)}" data-chart-type="${escapeHtml(s.t)}" title="${escapeHtml(d.value)}｜${escapeHtml(s.t)}：${s.c} 筆（點擊篩選）">${s.c >= 4 ? s.c : ""}</div>`;
+          }).join("");
+
+          return `
+            <div class="stacked-row">
+              <div class="stacked-meta">
+                <span>${escapeHtml(d.value)}</span>
+                <span>${tot} 筆（正 ${pos} / 要 ${req} / 負 ${neg}）</span>
+              </div>
+              <div class="stacked-track">${segHtml || '<span style="font-size:0.75rem;color:var(--ink-muted);padding:2px 8px;">0 筆</span>'}</div>
+            </div>
+          `;
+        }).join("");
+
+        // 2. Sub-themes chart
+        const elChartTags = document.getElementById("chartTags");
+        const tagCounts = TAG_ORDER.map(tag => ({
+          tag,
+          count: filtered.filter(r => (r.tags || []).includes(tag)).length,
+        })).sort((a, b) => b.count - a.count);
+
+        const maxTag = Math.max(1, ...tagCounts.map(t => t.count));
+        elChartTags.innerHTML = tagCounts.map(item => {
+          const pct = (item.count / maxTag) * 100;
+          const sel = state.tags.has(item.tag) ? "selected" : "";
+          return `
+            <div class="hbar-item ${sel}" data-chart-tag="${escapeHtml(item.tag)}" title="點擊切換主題：${escapeHtml(item.tag)}">
+              <div class="hbar-label">${escapeHtml(item.tag)}</div>
+              <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%"></div></div>
+              <div class="hbar-val">${item.count}</div>
+            </div>
+          `;
+        }).join("");
+
+        // 3. Schools chart
+        const elChartSchools = document.getElementById("chartSchools");
+        const sMap = new Map();
+        for (const r of filtered) {
+          sMap.set(r.school, (sMap.get(r.school) || 0) + 1);
+        }
+        const schoolList = Array.from(sMap.entries()).sort((a, b) => b[1] - a[1]);
+        const shownSchools = state.showAllSchoolsChart ? schoolList : schoolList.slice(0, 10);
+        const maxSchool = Math.max(1, ...(schoolList.length ? schoolList.map(s => s[1]) : [1]));
+
+        const btnToggleAllSchools = document.getElementById("btnToggleAllSchools");
+        btnToggleAllSchools.textContent = state.showAllSchoolsChart ? "僅顯示前 10" : `顯示全部 (${schoolList.length})`;
+        btnToggleAllSchools.style.display = schoolList.length > 10 ? "inline" : "none";
+
+        if (!shownSchools.length) {
+          elChartSchools.innerHTML = '<div style="font-size:0.82rem;color:var(--ink-muted);padding:12px 0;">目前無符合條件的學校資料</div>';
+        } else {
+          elChartSchools.innerHTML = shownSchools.map(([name, count]) => {
+            const pct = (count / maxSchool) * 100;
+            const shortName = name.replace(/（[A-Za-z].*?）$/, "");
+            const sel = state.school === name ? "selected" : "";
+            return `
+              <div class="hbar-item ${sel}" data-chart-school="${escapeHtml(name)}" title="${escapeHtml(name)}（點擊鎖定此校）">
+                <div class="hbar-label">${escapeHtml(shortName)}</div>
+                <div class="hbar-track"><div class="hbar-fill school-fill" style="width:${pct}%"></div></div>
+                <div class="hbar-val">${count}</div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      function renderResults(filtered) {
+        elResultsCount.innerHTML = `顯示 <span>${filtered.length}</span> 筆符合條件的紀錄（共 ${ALL_RECORDS.length} 筆）`;
+
+        if (!filtered.length) {
+          elResultsContainer.innerHTML = `
+            <div class="empty-state">
+              <h3>找不到符合目前條件的紀錄</h3>
+              <p>建議嘗試清除部分篩選條件、改用「符合任一 (OR)」多標籤比對，或更換搜尋關鍵字。</p>
+              <button type="button" class="btn btn-outline" id="btnEmptyReset">重設全部篩選</button>
+            </div>
+          `;
+          document.getElementById("btnEmptyReset").addEventListener("click", resetAllFilters);
+          return;
+        }
+
+        if (state.viewMode === "table") {
+          const rowsHtml = filtered.map(r => {
+            const tMeta = TYPE_MAP[r.type];
+            const dMeta = DOMAIN_MAP[r.domain];
+            return `
+              <tr>
+                <td><span class="badge badge-id">${escapeHtml(r.id)}</span></td>
+                <td style="min-width:150px;font-weight:600;">
+                  <button type="button" class="school-btn" style="font-size:0.84rem;" data-pick-school="${escapeHtml(r.school)}">${highlightText(r.school)}</button>
+                </td>
+                <td><span class="badge ${dMeta.badgeClass}">${escapeHtml(r.domain)}</span></td>
+                <td><span class="badge ${tMeta.badgeClass}">${escapeHtml(tMeta.short)}</span></td>
+                <td style="min-width:280px;">${highlightText(r.summary)}</td>
+                <td style="min-width:220px;font-size:0.78rem;color:var(--ink-secondary);">
+                  <div style="font-weight:600;">${escapeHtml(r.page_ref || "")}</div>
+                  <div>${highlightText(r.quote || r.evidence)}</div>
+                </td>
+              </tr>
+            `;
+          }).join("");
+
+          elResultsContainer.innerHTML = `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>編號</th>
+                    <th>學校／報告</th>
+                    <th>範疇</th>
+                    <th>評價類型</th>
+                    <th>重點摘要</th>
+                    <th>原文證據溯源</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          `;
+          return;
+        }
+
+        // Cards view
+        const cardsHtml = filtered.map(r => {
+          const tMeta = TYPE_MAP[r.type];
+          const dMeta = DOMAIN_MAP[r.domain];
+          const isIar = r.source_category === "教育局視學周年報告";
+          const tagsHtml = (r.tags || []).map(tag =>
+            `<button type="button" class="mini-tag" data-pick-tag="${escapeHtml(tag)}"># ${escapeHtml(tag)}</button>`
+          ).join("");
+
+          return `
+            <article class="record-card ${tMeta.cardClass}">
+              <div class="card-head">
+                <button type="button" class="school-btn" data-pick-school="${escapeHtml(r.school)}" title="點擊只顯示此校紀錄">${highlightText(r.school)}</button>
+                <div class="card-badges">
+                  <span class="badge badge-id">${escapeHtml(r.id)}</span>
+                  ${isIar ? '<span class="badge badge-iar">視學周年報告</span>' : ""}
+                  <span class="badge ${dMeta.badgeClass}">${escapeHtml(r.domain)}</span>
+                  <span class="badge ${tMeta.badgeClass}">${escapeHtml(tMeta.short)}</span>
+                </div>
+              </div>
+
+              <p class="card-summary">${highlightText(r.summary)}</p>
+
+              <div class="card-tags">${tagsHtml}</div>
+
+              <div class="evidence-box ${state.collapseEvidence ? "collapsed" : ""}">
+                <div class="evidence-meta">
+                  <span>📄 ${escapeHtml(r.source_file || "來源報告")} ｜ ${escapeHtml(r.page_ref || "頁碼見原文")}</span>
+                </div>
+                <div class="evidence-quote">${highlightText(r.quote || r.evidence)}</div>
+              </div>
+
+              <div class="card-foot">
+                <button type="button" class="link-btn" data-toggle-ev="1">${state.collapseEvidence ? "展開原文證據" : "收合原文證據"}</button>
+                <button type="button" class="link-btn" data-copy-id="${escapeHtml(r.id)}">複製此條（含證據）</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        elResultsContainer.innerHTML = `<div class="cards-grid">${cardsHtml}</div>`;
+      }
+
+      function renderAll() {
+        const filtered = getFilteredRecords();
+        renderFilterChips();
+        renderKPIs(filtered);
+        renderCharts(filtered);
+        renderResults(filtered);
+      }
+
+      function resetAllFilters() {
+        state.search = "";
+        state.sourceCategory = "all";
+        state.school = "all";
+        state.types.clear();
+        state.domains.clear();
+        state.tags.clear();
+        state.activePreset = "all";
+        elSearch.value = "";
+        elSchoolSelect.value = "all";
+        renderAll();
+      }
+
+      function applyPreset(preset) {
+        state.search = "";
+        state.sourceCategory = "all";
+        state.school = "all";
+        state.types.clear();
+        state.domains.clear();
+        state.tags.clear();
+        state.activePreset = preset;
+        elSearch.value = "";
+        elSchoolSelect.value = "all";
+
+        switch (preset) {
+          case "positive": state.types.add("做得好"); break;
+          case "negative": state.types.add("做得不夠好"); break;
+          case "requirement": state.types.add("評核要求"); break;
+          case "culture": state.domains.add("中華文化"); break;
+          case "nse": state.domains.add("國家安全教育"); break;
+          case "classroom": state.tags.add("課堂表現與學與教"); break;
+          case "flag": state.tags.add("升旗禮與儀式教育"); break;
+          case "mainland": state.tags.add("內地交流與姊妹學校"); break;
+          case "iar": state.sourceCategory = "教育局視學周年報告"; break;
+          default: break;
+        }
+        renderAll();
+      }
+
+      // Export & Copy helpers
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function exportCsv() {
+        const filtered = getFilteredRecords();
+        const header = ["編號", "學校／報告", "來源類型", "核心範疇", "評價類型", "教學場景標籤", "重點摘要", "原文證據溯源"];
+        const csvEscape = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const lines = [header.map(csvEscape).join(",")];
+        filtered.forEach(r => {
+          lines.push([
+            r.id,
+            r.school,
+            r.source_category,
+            r.domain,
+            r.type,
+            (r.tags || []).join("、"),
+            r.summary,
+            r.evidence,
+          ].map(csvEscape).join(","));
+        });
+        downloadFile(`ESR_篩選結果_${filtered.length}筆.csv`, "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8;");
+        showToast(`已匯出 ${filtered.length} 筆 CSV 檔案`);
+      }
+
+      function buildMarkdown(records) {
+        const lines = [
+          `# 香港中學外評報告（ESR）篩選摘要`,
+          ``,
+          `- 匯出筆數：**${records.length} 筆**`,
+          `- 涵蓋學校／報告：**${new Set(records.map(r => r.school)).size} 份**`,
+          ``,
+        ];
+        records.forEach((r, idx) => {
+          lines.push(`### ${idx + 1}. [${r.id}] ${r.school}（${r.domain}｜${r.type}）`);
+          lines.push(`- **重點摘要**：${r.summary}`);
+          lines.push(`- **證據溯源**：${r.evidence}`);
+          lines.push(``);
+        });
+        return lines.join("\n");
+      }
+
+      function exportMarkdown() {
+        const filtered = getFilteredRecords();
+        downloadFile(`ESR_篩選摘要_${filtered.length}筆.md`, buildMarkdown(filtered), "text/markdown;charset=utf-8;");
+        showToast(`已匯出 ${filtered.length} 筆 Markdown 摘要`);
+      }
+
+      async function copyText(text, okMsg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(okMsg);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(okMsg);
+        }
+      }
+
+      // Event Bindings
+      elSearch.addEventListener("input", () => {
+        state.search = elSearch.value;
+        state.activePreset = "";
+        renderAll();
+      });
+
+      elClearSearch.addEventListener("click", () => {
+        state.search = "";
+        elSearch.value = "";
+        renderAll();
+      });
+
+      elSchoolSelect.addEventListener("change", () => {
+        state.school = elSchoolSelect.value;
+        state.activePreset = "";
+        renderAll();
+      });
+
+      document.getElementById("sourceCategoryControl").addEventListener("click", e => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.sourceCategory = btn.dataset.cat;
+        state.activePreset = "";
+        renderAll();
+      });
+
+      document.querySelector(".presets-bar").addEventListener("click", e => {
+        const btn = e.target.closest(".preset-btn");
+        if (!btn) return;
+        applyPreset(btn.dataset.preset);
+      });
+
+      elTypeChips.addEventListener("click", e => {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        const val = btn.dataset.type;
+        if (state.types.has(val)) state.types.delete(val);
+        else state.types.add(val);
+        state.activePreset = "";
+        renderAll();
+      });
+
+      elDomainChips.addEventListener("click", e => {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        const val = btn.dataset.domain;
+        if (state.domains.has(val)) state.domains.delete(val);
+        else state.domains.add(val);
+        state.activePreset = "";
+        renderAll();
+      });
+
+      elTagChips.addEventListener("click", e => {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        const val = btn.dataset.tag;
+        if (state.tags.has(val)) state.tags.delete(val);
+        else state.tags.add(val);
+        state.activePreset = "";
+        renderAll();
+      });
+
+      document.getElementById("tagModeOr").addEventListener("click", () => {
+        state.tagMatchMode = "OR";
+        document.getElementById("tagModeOr").classList.add("active");
+        document.getElementById("tagModeAnd").classList.remove("active");
+        renderAll();
+      });
+
+      document.getElementById("tagModeAnd").addEventListener("click", () => {
+        state.tagMatchMode = "AND";
+        document.getElementById("tagModeAnd").classList.add("active");
+        document.getElementById("tagModeOr").classList.remove("active");
+        renderAll();
+      });
+
+      document.getElementById("btnResetAll").addEventListener("click", resetAllFilters);
+
+      // Chart click interactions
+      document.getElementById("chartDomainType").addEventListener("click", e => {
+        const seg = e.target.closest(".stacked-seg");
+        if (!seg) return;
+        const dom = seg.dataset.chartDomain;
+        const typ = seg.dataset.chartType;
+        if (state.domains.size === 1 && state.domains.has(dom) && state.types.size === 1 && state.types.has(typ)) {
+          state.domains.clear();
+          state.types.clear();
+        } else {
+          state.domains.clear();
+          state.types.clear();
+          state.domains.add(dom);
+          state.types.add(typ);
+        }
+        state.activePreset = "";
+        renderAll();
+      });
+
+      document.getElementById("chartTags").addEventListener("click", e => {
+        const item = e.target.closest(".hbar-item");
+        if (!item) return;
+        const tag = item.dataset.chartTag;
+        if (state.tags.has(tag)) state.tags.delete(tag);
+        else state.tags.add(tag);
+        state.activePreset = "";
+        renderAll();
+      });
+
+      document.getElementById("chartSchools").addEventListener("click", e => {
+        const item = e.target.closest(".hbar-item");
+        if (!item) return;
+        const school = item.dataset.chartSchool;
+        state.school = state.school === school ? "all" : school;
+        elSchoolSelect.value = state.school;
+        state.activePreset = "";
+        renderAll();
+      });
+
+      document.getElementById("btnToggleAllSchools").addEventListener("click", () => {
+        state.showAllSchoolsChart = !state.showAllSchoolsChart;
+        renderCharts(getFilteredRecords());
+      });
+
+      document.getElementById("btnToggleCharts").addEventListener("click", () => {
+        state.chartsVisible = !state.chartsVisible;
+        document.getElementById("chartsGrid").classList.toggle("hidden", !state.chartsVisible);
+        document.getElementById("btnToggleCharts").textContent = state.chartsVisible ? "隱藏圖表" : "顯示圖表";
+      });
+
+      // Results controls
+      document.getElementById("sortSelect").addEventListener("change", e => {
+        state.sortBy = e.target.value;
+        renderResults(getFilteredRecords());
+      });
+
+      document.getElementById("btnToggleEvidence").addEventListener("click", e => {
+        state.collapseEvidence = !state.collapseEvidence;
+        e.target.textContent = state.collapseEvidence ? "展開全部原文引句" : "精簡模式（收合原文引句）";
+        renderResults(getFilteredRecords());
+      });
+
+      document.getElementById("viewCardsBtn").addEventListener("click", () => {
+        state.viewMode = "cards";
+        document.getElementById("viewCardsBtn").classList.add("active");
+        document.getElementById("viewTableBtn").classList.remove("active");
+        renderResults(getFilteredRecords());
+      });
+
+      document.getElementById("viewTableBtn").addEventListener("click", () => {
+        state.viewMode = "table";
+        document.getElementById("viewTableBtn").classList.add("active");
+        document.getElementById("viewCardsBtn").classList.remove("active");
+        renderResults(getFilteredRecords());
+      });
+
+      // Card delegated interactions
+      elResultsContainer.addEventListener("click", e => {
+        const schoolBtn = e.target.closest("[data-pick-school]");
+        if (schoolBtn) {
+          const s = schoolBtn.dataset.pickSchool;
+          state.school = state.school === s ? "all" : s;
+          elSchoolSelect.value = state.school;
+          state.activePreset = "";
+          renderAll();
+          return;
+        }
+        const tagBtn = e.target.closest("[data-pick-tag]");
+        if (tagBtn) {
+          const t = tagBtn.dataset.pickTag;
+          if (!state.tags.has(t)) state.tags.add(t);
+          state.activePreset = "";
+          renderAll();
+          return;
+        }
+        const toggleEv = e.target.closest("[data-toggle-ev]");
+        if (toggleEv) {
+          const card = toggleEv.closest(".record-card");
+          const box = card.querySelector(".evidence-box");
+          const isCollapsed = box.classList.toggle("collapsed");
+          toggleEv.textContent = isCollapsed ? "展開原文證據" : "收合原文證據";
+          return;
+        }
+        const copyBtn = e.target.closest("[data-copy-id]");
+        if (copyBtn) {
+          const rec = ALL_RECORDS.find(r => r.id === copyBtn.dataset.copyId);
+          if (rec) {
+            const text = `【${rec.school}｜${rec.domain}｜${rec.type}】（${rec.id}）\n摘要：${rec.summary}\n證據：${rec.evidence}`;
+            copyText(text, `已複製 ${rec.id}`);
+          }
+        }
+      });
+
+      // Exports
+      document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+      document.getElementById("btnExportMd").addEventListener("click", exportMarkdown);
+      document.getElementById("btnCopyAll").addEventListener("click", () => {
+        const filtered = getFilteredRecords();
+        copyText(buildMarkdown(filtered), `已複製 ${filtered.length} 筆篩選結果至剪貼簿`);
+      });
+
+      // Boot
+      initStaticUI();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
