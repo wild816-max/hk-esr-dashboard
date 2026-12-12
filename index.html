@@ -60,7 +60,7 @@
     .hero {
       background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
       color: #fff;
-      padding: 24px 28px 20px;
+      padding: 22px 28px 18px;
       border-bottom: 3px solid var(--accent-gold);
     }
 
@@ -76,7 +76,7 @@
 
     .hero-title h1 {
       margin: 0 0 4px;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: 0.02em;
     }
@@ -165,7 +165,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding: 12px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -213,14 +213,74 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow-sm);
       padding: 18px 20px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+    }
+
+    /* Subject / Committee Semantic Search Box (above Keyword Search) */
+    .dept-search-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--navy-700);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .dept-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dept-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .dept-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .dept-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .dept-grid { grid-template-columns: 1fr; }
+    }
+
+    .semantic-preview {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: #1e3a8a;
+      line-height: 1.55;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .semantic-preview.visible {
+      display: flex;
     }
 
     .filter-top-row {
       display: grid;
       grid-template-columns: 1.6fr 1fr 1.2fr;
       gap: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     @media (max-width: 960px) {
@@ -244,7 +304,7 @@
       padding: 9px 12px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-family: inherit;
       color: var(--ink);
       background: #fff;
@@ -448,7 +508,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     @media (max-width: 900px) {
@@ -459,7 +519,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 14px 18px;
       box-shadow: var(--shadow-sm);
       border-left: 4px solid var(--navy-700);
     }
@@ -471,10 +531,10 @@
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--ink-muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .kpi-value {
-      font-size: 1.75rem;
+      font-size: 1.6rem;
       font-weight: 800;
       color: var(--ink);
       line-height: 1.2;
@@ -482,163 +542,12 @@
     .kpi-sub {
       font-size: 0.78rem;
       color: var(--ink-secondary);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
-    /* Charts Section */
-    .charts-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .charts-header h2 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .charts-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr 1.15fr;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .charts-grid.hidden { display: none; }
-
-    @media (max-width: 1100px) {
-      .charts-grid { grid-template-columns: 1fr; }
-    }
-
-    .chart-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .chart-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-    .chart-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .chart-hint {
-      font-size: 0.73rem;
-      color: var(--ink-muted);
-    }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-      font-size: 0.76rem;
-      color: var(--ink-secondary);
-    }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .legend-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      display: inline-block;
-    }
-
-    /* Stacked bar chart */
-    .stacked-row {
-      margin-bottom: 14px;
-    }
-    .stacked-row:last-child { margin-bottom: 0; }
-    .stacked-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
-    .stacked-track {
-      height: 22px;
-      background: #f1f5f9;
-      border-radius: 6px;
-      overflow: hidden;
-      display: flex;
-    }
-    .stacked-seg {
-      height: 100%;
-      cursor: pointer;
-      transition: opacity 0.15s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      overflow: hidden;
-    }
-    .stacked-seg:hover { opacity: 0.85; }
-
-    /* Horizontal bar rows */
-    .hbar-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      max-height: 280px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .hbar-item {
-      display: grid;
-      grid-template-columns: 140px 1fr 34px;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      padding: 3px 4px;
-      border-radius: 6px;
-      transition: background 0.12s;
-    }
-    .hbar-item:hover { background: var(--surface-soft); }
-    .hbar-item.selected { background: #e0f2fe; font-weight: 700; }
-
-    .hbar-label {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      color: var(--ink-secondary);
-    }
-    .hbar-track {
-      height: 12px;
-      background: #f1f5f9;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .hbar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #1e3a5f, #3b82f6);
-      transition: width 0.25s ease;
-    }
-    .hbar-fill.school-fill {
-      background: linear-gradient(90deg, #0f766e, #10b981);
-    }
-    .hbar-val {
-      text-align: right;
-      font-weight: 700;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
+    /* Hidden Charts Section (依需求直接隱藏視覺化分佈總覽) */
+    .charts-section-hidden {
+      display: none !important;
     }
 
     /* Results Toolbar */
@@ -648,7 +557,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .results-count {
@@ -698,11 +607,9 @@
       flex-direction: column;
       gap: 10px;
       border-top: 4px solid var(--pos);
-      transition: box-shadow 0.15s ease, transform 0.15s ease;
+      transition: box-shadow 0.15s ease;
     }
-    .record-card:hover {
-      box-shadow: var(--shadow);
-    }
+    .record-card:hover { box-shadow: var(--shadow); }
     .record-card.type-neg { border-top-color: var(--neg); }
     .record-card.type-req { border-top-color: var(--req); }
 
@@ -720,7 +627,7 @@
       padding: 0;
       text-align: left;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--navy-900);
       cursor: pointer;
@@ -830,7 +737,7 @@
     }
     .link-btn:hover { text-decoration: underline; }
 
-    /* Table View */
+    /* Table View (Primary View) */
     .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -846,27 +753,37 @@
     }
 
     th, td {
-      padding: 11px 12px;
+      padding: 12px 13px;
       text-align: left;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
 
     th {
-      background: var(--surface-soft);
+      background: #f1f5f9;
       font-weight: 700;
       color: var(--ink-secondary);
       white-space: nowrap;
       position: sticky;
       top: 0;
+      z-index: 2;
     }
 
     tr:hover td { background: #f8fafc; }
 
-    /* Search Highlight */
+    .table-quote-hidden { display: none; }
+
+    /* Search & Semantic Highlights */
     mark {
       background: #fef08a;
       color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    mark.mark-semantic {
+      background: #dbeafe;
+      color: #1e3a8a;
       padding: 0 2px;
       border-radius: 3px;
     }
@@ -942,6 +859,33 @@
 
     <!-- Multi-dimensional Filter Panel -->
     <section class="panel" aria-label="多維度篩選控制台">
+      <!-- NEW: Subject & Committee Semantic Search (Positioned ABOVE Keyword Search) -->
+      <div class="dept-search-box" aria-label="學科或科組相近搜尋">
+        <div class="dept-header">
+          <span class="dept-title">學科／科組相近搜尋（自動涵蓋同義與相關範疇）</span>
+          <span class="dept-hint">例：選「中國語文」自動配對中文／語文／古詩詞；選「生命教育」自動配對價值觀／公民教育／德育</span>
+        </div>
+        <div class="dept-grid">
+          <div class="field-group">
+            <label for="subjectSelect">選擇學科（28 科）</label>
+            <select id="subjectSelect" class="select-input">
+              <option value="all">全部學科（不限）</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="unitSelect">選擇科組（按三大副校長範疇分類）</label>
+            <select id="unitSelect" class="select-input">
+              <option value="all">全部科組（不限）</option>
+            </select>
+          </div>
+        </div>
+        <div class="semantic-preview" id="semanticPreview">
+          <div id="semanticPreviewText"></div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnClearDept">清除學科／科組</button>
+        </div>
+      </div>
+
+      <!-- Keyword Search + Source + School -->
       <div class="filter-top-row">
         <div class="field-group">
           <label for="searchInput">關鍵字搜尋（支援空白分隔多詞，如：升旗 課堂／非遺 專題）</label>
@@ -1025,48 +969,10 @@
       </div>
     </section>
 
-    <!-- Interactive Charts -->
-    <section aria-label="互動視覺化統計圖表">
-      <div class="charts-header">
-        <h2>視覺化分佈總覽（點擊圖表長條可直接聯動篩選）</h2>
-        <button type="button" class="btn btn-outline btn-sm" id="btnToggleCharts">隱藏圖表</button>
-      </div>
-      <div class="charts-grid" id="chartsGrid">
-        <!-- Chart 1: Domain x Type -->
-        <div class="chart-card">
-          <div class="chart-title-row">
-            <span class="chart-title">核心範疇 × 評價類型分佈</span>
-            <span class="chart-hint">點擊色塊篩選</span>
-          </div>
-          <div class="legend">
-            <span class="legend-item"><span class="legend-dot" style="background:var(--pos)"></span>正面評價（做得好）</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--req)"></span>評核要求</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--neg)"></span>負面評價（做得不夠好）</span>
-          </div>
-          <div id="chartDomainType"></div>
-        </div>
+    <!-- Visual Overview Charts Section (Hidden per user preference) -->
+    <section class="charts-section-hidden" id="chartsSection" aria-hidden="true"></section>
 
-        <!-- Chart 2: Sub-themes -->
-        <div class="chart-card">
-          <div class="chart-title-row">
-            <span class="chart-title">教學場景／次主題分佈</span>
-            <span class="chart-hint">點擊切換主題</span>
-          </div>
-          <div class="hbar-list" id="chartTags"></div>
-        </div>
-
-        <!-- Chart 3: Schools -->
-        <div class="chart-card">
-          <div class="chart-title-row">
-            <span class="chart-title">學校／報告紀錄筆數</span>
-            <button type="button" class="link-btn" id="btnToggleAllSchools">顯示全部</button>
-          </div>
-          <div class="hbar-list" id="chartSchools"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Results Toolbar -->
+    <!-- Results Toolbar (Table View prioritized by default) -->
     <section aria-label="檢索結果列表">
       <div class="results-toolbar">
         <div class="results-count" id="resultsCount">顯示 <span>0</span> 筆紀錄</div>
@@ -1079,8 +985,8 @@
           </select>
           <button type="button" class="btn btn-outline btn-sm" id="btnToggleEvidence">精簡模式（收合原文引句）</button>
           <div class="seg-control" style="width:auto;">
-            <button type="button" class="seg-btn active" id="viewCardsBtn">卡片檢視</button>
-            <button type="button" class="seg-btn" id="viewTableBtn">表格檢視</button>
+            <button type="button" class="seg-btn active" id="viewTableBtn">表格檢視</button>
+            <button type="button" class="seg-btn" id="viewCardsBtn">卡片檢視</button>
           </div>
         </div>
       </div>
@@ -1104,6 +1010,105 @@
       const ALL_RECORDS = payload.records;
       const TAG_ORDER = payload.tag_order || [];
 
+      // ============================================================
+      // 學科（28 科）與組別（三大副校長範疇）語意／相近詞對應表
+      // ============================================================
+      const SUBJECT_CATALOG = [
+        // 語文教育
+        { id: "sub_chi", group: "語文學習領域", label: "中國語文", terms: ["中國語文", "中文科", "中文", "語文", "普通話", "文言", "古詩", "詩詞", "成語", "經典", "古典文學", "書法", "中華文學", "朗誦", "Chinese Language"] },
+        { id: "sub_pth", group: "語文學習領域", label: "普通話", terms: ["普通話", "中國語文", "中文科", "中文", "語文", "朗誦", "演講", "Putonghua"] },
+        { id: "sub_eng", group: "語文學習領域", label: "英國語文", terms: ["英國語文", "英文科", "英文", "英語", "雙語", "跨文化", "English"] },
+        { id: "sub_ela", group: "語文學習領域", label: "英國語文藝術", terms: ["英國語文藝術", "英國語文", "英文科", "英文", "英語", "音樂劇", "戲劇", "話劇", "演講", "朗誦", "表演", "English"] },
+
+        // 數學、科學及科技
+        { id: "sub_math", group: "數學、科學及科技", label: "數學", terms: ["數學科", "數學", "線性規劃", "幾何", "量度", "測量", "統計", "數據", "Mathematics", "Maths"] },
+        { id: "sub_m1", group: "數學、科學及科技", label: "數學延伸單元一", terms: ["數學延伸單元一", "數學科", "數學", "統計", "數據", "線性規劃", "Mathematics"], regexTerms: ["\\bM1\\b"] },
+        { id: "sub_m2", group: "數學、科學及科技", label: "數學延伸單元二", terms: ["數學延伸單元二", "數學科", "數學", "代數", "幾何", "線性規劃", "Mathematics"], regexTerms: ["\\bM2\\b"] },
+        { id: "sub_ctle", group: "數學、科學及科技", label: "電腦科技與生活教育(初中/高中STEAM)", terms: ["電腦科技", "電腦", "科技教育", "資訊科技", "人工智能", "創科", "航天", "編程", "走馬燈", "生活教育", "創新科技", "數碼"], regexTerms: ["\\bSTEAM\\b", "\\bSTREAM\\b", "\\bAI\\b"] },
+        { id: "sub_ict", group: "數學、科學及科技", label: "資訊及通訊科技", terms: ["資訊及通訊科技", "資訊科技", "電腦", "人工智能", "數字教育", "網絡安全", "科技安全", "編程", "電子學習", "科技教育", "數碼"], regexTerms: ["\\bICT\\b", "\\bAI\\b"] },
+        { id: "sub_is", group: "數學、科學及科技", label: "綜合科學", terms: ["綜合科學", "科學科", "科學", "航天", "中醫藥", "實驗", "生態", "環保", "動手動腦", "振動頻率", "Science"], regexTerms: ["\\bSTEAM\\b", "\\bSTREAM\\b"] },
+        { id: "sub_bio", group: "數學、科學及科技", label: "生物", terms: ["生物科", "生物", "生態安全", "生態", "中醫藥", "保育", "環境", "自然", "健康", "糧食安全", "Biology"] },
+        { id: "sub_chem", group: "數學、科學及科技", label: "化學", terms: ["化學科", "化學實驗", "化學知識", "科學科", "科學", "中醫藥", "材料", "能源", "環保", "生態", "Chemistry"], regexTerms: ["(?<!文)化學(?!習)"] },
+        { id: "sub_phy", group: "數學、科學及科技", label: "物理", terms: ["物理科", "物理", "科學科", "科學", "航天", "振動頻率", "走馬燈", "能源", "科技", "Physics"], regexTerms: ["\\bSTEAM\\b"] },
+
+        // 個人、社會及人文／商科
+        { id: "sub_csd", group: "人文、公民及商科", label: "公民與社會發展", terms: ["公民與社會發展", "公民科", "公民教育", "內地考察", "大灣區", "國情", "憲法", "基本法", "國家安全", "一國兩制", "國民身份", "愛國主義", "Citizenship and Social Development"] },
+        { id: "sub_chist", group: "人文、公民及商科", label: "中國歷史", terms: ["中國歷史", "中史科", "中史", "歷史文化", "歷史人物", "抗戰", "五四", "近代史", "文物", "古蹟", "非遺", "非物質文化遺產", "中華歷史", "Chinese History"] },
+        { id: "sub_hist", group: "人文、公民及商科", label: "歷史", terms: ["歷史科", "歷史", "中國歷史", "中史", "古蹟", "文物", "抗戰", "五四", "文化遺產", "History"] },
+        { id: "sub_geog", group: "人文、公民及商科", label: "地理", terms: ["地理科", "地理", "國土", "糧食安全", "土地", "生態安全", "沙漠", "綠洲", "保育", "可持續發展", "大灣區", "內地考察", "基建", "Geography"] },
+        { id: "sub_econ", group: "人文、公民及商科", label: "經濟", terms: ["經濟科", "經濟", "經濟安全", "國家發展", "十五五", "十四五", "大灣區", "金融", "一帶一路", "社會經濟", "Economics"] },
+        { id: "sub_bbus", group: "人文、公民及商科", label: "基本商業", terms: ["基本商業", "商業", "商科", "經濟", "經濟安全", "金融", "理財", "企業", "大灣區", "國家發展"] },
+        { id: "sub_bafs", group: "人文、公民及商科", label: "企業、會計與財務概論（會計）", terms: ["企業、會計與財務概論", "企業", "會計", "財務", "商業", "經濟", "經濟安全", "金融", "理財", "國家發展"], regexTerms: ["\\bBAFS\\b"] },
+        { id: "sub_ces", group: "人文、公民及商科", label: "公民、經濟與社會", terms: ["公民、經濟與社會", "生活與社會", "綜合人文", "人文", "公民教育", "公民科", "憲法", "基本法", "經濟", "價值觀", "國情", "國家安全", "法治", "守法"] },
+        { id: "sub_ths", group: "人文、公民及商科", label: "旅遊與款待", terms: ["旅遊與款待", "旅遊", "款待", "文化旅遊", "考察", "交流團", "非遺", "非物質文化遺產", "文物", "古蹟", "大灣區", "內地考察", "導賞"] },
+        { id: "sub_hmsc", group: "人文、公民及商科", label: "健康管理與社會關懷", terms: ["健康管理", "社會關懷", "健康生活", "健康", "身心", "精神健康", "正向教育", "關愛", "義工", "社區服務", "衛生", "生命教育", "同理心"] },
+
+        // 德育、宗教及藝體
+        { id: "sub_life", group: "德育、宗教及藝體", label: "生命教育", terms: ["生命教育", "價值觀教育", "價值教育", "公民教育", "德育", "品德", "正向教育", "正念", "傳統美德", "孝道", "抗逆", "關愛", "全人發展", "靈育", "感恩"] },
+        { id: "sub_rel", group: "德育、宗教及藝體", label: "宗教教育", terms: ["宗教教育", "宗教", "靈育", "品德", "德育", "價值觀", "生命教育", "正念", "禪修", "茶禪", "關愛", "美德", "倫理"] },
+        { id: "sub_va", group: "德育、宗教及藝體", label: "視覺藝術", terms: ["視覺藝術", "視藝科", "視藝", "藝術教育", "藝術", "美術", "國畫", "書法", "水墨", "剪紙", "陶瓷", "文創", "工藝", "美學", "Visual Arts"] },
+        { id: "sub_mus", group: "德育、宗教及藝體", label: "音樂", terms: ["音樂科", "音樂", "中樂", "戲曲", "粵劇", "國歌", "奏唱", "樂器", "表演", "藝術", "Music"] },
+        { id: "sub_pe", group: "德育、宗教及藝體", label: "體育", terms: ["體育科", "體育", "運動", "武術", "太極", "醒獅", "體適能", "體育盛事", "全運會", "健康生活", "Physical Education"] },
+      ];
+
+      const UNIT_CATALOG = [
+        // 一、副校長（學與教）
+        { id: "u_vp_lt", group: "一、副校長（學與教）", label: "副校長（學與教）", terms: ["學與教", "課程", "課堂", "教學", "觀課", "教務", "跨科", "專業領導", "教學質素"] },
+        { id: "u_acad_core", group: "一、副校長（學與教）", label: "教務核心常務會", terms: ["教務", "課程", "學與教", "科組", "工作計劃", "統籌", "規劃", "關注事項", "發展方向"] },
+        { id: "u_lt_dev", group: "一、副校長（學與教）", label: "學與教發展組", terms: ["學與教", "課堂", "教學", "觀課", "提問", "反思", "學習活動", "教學策略", "優化課程", "情境"] },
+        { id: "u_cross_curr", group: "一、副校長（學與教）", label: "跨領域學習協作工作小組", terms: ["跨科", "跨組", "跨課程", "跨領域", "協作", "聯動", "貫穿", "整合", "專題研習"] },
+        { id: "u_reading", group: "一、副校長（學與教）", label: "閱讀推廣組", terms: ["閱讀", "圖書館", "圖書", "書籍", "經典", "好書", "閱讀材料", "閱讀習慣"] },
+        { id: "u_steam", group: "一、副校長（學與教）", label: "STEAM教育發展組", terms: ["創科", "科技", "航天", "人工智能", "動手動腦", "走馬燈", "科學與科技", "創新"], regexTerms: ["\\bSTEAM\\b", "\\bSTREAM\\b", "\\bAI\\b"] },
+        { id: "u_digital", group: "一、副校長（學與教）", label: "數字教育組", terms: ["數字教育", "電子學習", "資訊科技", "人工智能", "電子平台", "網絡", "數碼", "科技"], regexTerms: ["\\bAI\\b"] },
+        { id: "u_srl", group: "一、副校長（學與教）", label: "自主學習組", terms: ["自主學習", "自學", "預習", "反思", "筆記", "同儕互評", "主動學習", "探究"] },
+        { id: "u_ethos", group: "一、副校長（學與教）", label: "學風培育", terms: ["學風", "學習氛圍", "校園氛圍", "校風", "學習態度", "投入", "積極", "自律", "氛圍"] },
+        { id: "u_reward", group: "一、副校長（學與教）", label: "獎勵系統", terms: ["獎勵", "嘉許", "表揚", "比賽", "獲獎", "優異", "鼓勵計劃"] },
+        { id: "u_night", group: "一、副校長（學與教）", label: "夜修管理", terms: ["夜修", "溫習", "課後", "輔導", "自學", "自律", "學習習慣", "支援"] },
+        { id: "u_tutor", group: "一、副校長（學與教）", label: "學習輔導計劃工作小組", terms: ["學習輔導", "輔導", "支援", "跟進", "學習難點", "照顧", "拔尖補底", "課業"] },
+        { id: "u_diversity", group: "一、副校長（學與教）", label: "照顧學習多樣性", terms: ["學習多樣性", "個別差異", "多元需要", "分層", "照顧", "非華語", "支援", "不同能力"] },
+        { id: "u_gifted", group: "一、副校長（學與教）", label: "資優教育及延伸學習工作小組", terms: ["資優", "延伸學習", "發揮潛能", "才能", "專題研習", "培訓", "領袖", "拔尖", "才華"] },
+        { id: "u_stu_sup", group: "一、副校長（學與教）", label: "學生支援組", terms: ["學生支援", "支援", "輔導", "照顧", "關顧", "非華語", "多元需要", "成長"] },
+        { id: "u_ncs", group: "一、副校長（學與教）", label: "非華語學生學習支援", terms: ["非華語", "少數族裔", "跨文化", "共融", "華語", "多元文化", "不同族裔"], regexTerms: ["\\bNCS\\b"] },
+        { id: "u_acad_admin", group: "一、副校長（學與教）", label: "教務行政組", terms: ["教務", "行政", "課程編排", "時間表", "統籌", "機制", "監察", "工作計劃"] },
+        { id: "u_assess", group: "一、副校長（學與教）", label: "考評組", terms: ["考評", "評估", "測考", "回饋", "評估數據", "弱項", "準則", "檢討"] },
+        { id: "u_data", group: "一、副校長（學與教）", label: "CloudSAMS及學與教數據分析工作小組", terms: ["CloudSAMS", "數據", "評估工具", "問卷", "量化數據", "分析", "回饋", "自評數據", "檢視"] },
+        { id: "u_books", group: "一、副校長（學與教）", label: "書務工作小組", terms: ["書務", "教科書", "教材", "圖書館", "圖書", "閱讀材料", "校本教材", "審視", "學與教資源"] },
+
+        // 二、副校長（管理與組織）
+        { id: "u_vp_mo", group: "二、副校長（管理與組織）", label: "副校長（管理與組織）", terms: ["管理", "組織", "行政", "資源", "法團校董會", "校董會", "統籌", "監察", "機制", "架構"] },
+        { id: "u_admin_res", group: "二、副校長（管理與組織）", label: "行政與資源管理", terms: ["行政", "資源", "運用資源", "撥款", "設施", "管理", "統籌", "調配"] },
+        { id: "u_finance", group: "二、副校長（管理與組織）", label: "學校財務", terms: ["財務", "撥款", "津貼", "資源", "贊助", "經費", "預算"] },
+        { id: "u_operation", group: "二、副校長（管理與組織）", label: "學校經營", terms: ["學校經營", "辦學理念", "校本發展", "管理", "架構", "承傳", "政策", "管治", "辦學團體"] },
+        { id: "u_campus", group: "二、副校長（管理與組織）", label: "校舍管理及發展組", terms: ["校舍", "校園", "環境", "佈置", "壁報", "展板", "古蹟", "設施", "空間", "展示"] },
+        { id: "u_sustain", group: "二、副校長（管理與組織）", label: "校園可持續發展組", terms: ["可持續發展", "環保", "生態", "保育", "綠化", "減廢", "生態安全", "自然"] },
+        { id: "u_support_staff", group: "二、副校長（管理與組織）", label: "支援員工管理", terms: ["支援員工", "職員", "教職員", "員工", "培訓", "專業操守", "校舍", "安全", "行政"] },
+        { id: "u_it", group: "二、副校長（管理與組織）", label: "資訊科技組", terms: ["資訊科技", "電子學習", "網絡安全", "電腦", "平台", "科技", "人工智能", "系統", "數碼"], regexTerms: ["\\bAI\\b"] },
+        { id: "u_health", group: "二、副校長（管理與組織）", label: "健康及衛生關注組", terms: ["健康", "衛生", "健康生活", "身心", "運動", "正向", "精神健康", "安全"] },
+        { id: "u_ext_partner", group: "二、副校長（管理與組織）", label: "學校對外夥伴聯繫", terms: ["對外", "夥伴", "聯繫", "社區", "大學", "姊妹學校", "機構", "協作", "網絡", "外間"] },
+        { id: "u_pr", group: "二、副校長（管理與組織）", label: "對外聯繫及推廣組", terms: ["對外", "推廣", "聯繫", "社區", "網絡", "交流", "訪問", "展示", "分享", "校慶"] },
+        { id: "u_admission", group: "二、副校長（管理與組織）", label: "收生註冊工作小組", terms: ["收生", "註冊", "對外", "推廣", "社區", "開放日", "學校形象", "小學"] },
+        { id: "u_hsc", group: "二、副校長（管理與組織）", label: "家校合作組", terms: ["家校", "家長", "親子", "家庭", "家教會", "義工", "贊助", "溝通"] },
+        { id: "u_alumni", group: "二、副校長（管理與組織）", label: "校友會發展組", terms: ["校友", "舊生", "網絡", "承傳", "校慶", "支援", "分享"] },
+        { id: "u_eval_pd", group: "二、副校長（管理與組織）", label: "學校評鑑與專業發展", terms: ["評鑑", "自評", "外評", "專業發展", "檢討", "評估", "成效", "數據", "回饋"] },
+        { id: "u_sse_esr", group: "二、副校長（管理與組織）", label: "學校自評及外評預備工作小組", terms: ["自評", "外評", "檢視", "檢討", "視學", "關注事項", "自評循環", "工作計劃", "評估", "成效"] },
+        { id: "u_staff_pd", group: "二、副校長（管理與組織）", label: "教職員專業發展及考績工作小組", terms: ["教師專業發展", "專業發展", "教師培訓", "培訓", "交流", "專業操守", "考績", "啟導", "教職員"] },
+        { id: "u_ne_nse", group: "二、副校長（管理與組織）", label: "國情及國安教育發展組", terms: ["國情", "國安", "國家安全", "國民教育", "愛國主義", "憲法", "基本法", "年曆", "維護國家安全", "升旗", "升國旗", "內地考察", "國民身份"] },
+
+        // 三、副校長（校風及學生支援）
+        { id: "u_vp_ss", group: "三、副校長（校風及學生支援）", label: "副校長（校風及學生支援）", terms: ["校風", "學生支援", "全人發展", "德育", "價值觀", "輔導", "領袖", "成長", "全方位"] },
+        { id: "u_sac", group: "三、副校長（校風及學生支援）", label: "學生事務委員會", terms: ["學生事務", "全人發展", "學生活動", "領袖", "學生領袖", "全方位", "校風", "支援"] },
+        { id: "u_career", group: "三、副校長（校風及學生支援）", label: "升學及生涯規劃指導組", terms: ["升學", "生涯規劃", "出路", "內地大學", "大灣區", "職業", "志向", "升學途徑"] },
+        { id: "u_civic_val", group: "三、副校長（校風及學生支援）", label: "公民及價值教育組", terms: ["公民教育", "價值觀教育", "價值教育", "生命教育", "德育", "品德", "國民教育", "國家安全", "傳統美德", "升旗", "國旗下講話", "愛國", "價值觀"] },
+        { id: "u_disc", group: "三、副校長（校風及學生支援）", label: "行為指導組", terms: ["行為", "紀律", "守法", "法治", "自律", "品格", "校風", "禮貌", "尊重", "規律"] },
+        { id: "u_guid", group: "三、副校長（校風及學生支援）", label: "學生輔導組", terms: ["輔導", "正向教育", "抗逆力", "精神健康", "關愛", "同理心", "支援", "成長", "正念", "生命教育"] },
+        { id: "u_lwl", group: "三、副校長（校風及學生支援）", label: "全方位學習活動組/課外活動組", terms: ["全方位學習", "全方位", "課外活動", "聯課", "學會", "社團", "中華文化日", "中華文化周", "交流團", "考察", "參觀", "體驗", "表演", "比賽", "工作坊"] },
+        { id: "u_rel_unit", group: "三、副校長（校風及學生支援）", label: "宗教組", terms: ["宗教", "靈育", "禪修", "茶禪", "正念", "感恩", "關愛", "價值觀", "生命教育", "品德"] },
+        { id: "u_class", group: "三、副校長（校風及學生支援）", label: "班級經營組", terms: ["班級", "班主任", "早會", "周會", "班會", "歸屬感", "關愛", "校園氛圍", "分享"] },
+      ];
+
+      const SUBJECT_MAP = Object.fromEntries(SUBJECT_CATALOG.map(s => [s.id, s]));
+      const UNIT_MAP = Object.fromEntries(UNIT_CATALOG.map(u => [u.id, u]));
+
       const TYPE_META = [
         { value: "做得好", label: "正面評價（做得好）", short: "正面評價", activeClass: "active-pos", badgeClass: "badge-pos", cardClass: "type-pos" },
         { value: "做得不夠好", label: "負面評價／建議（做得不夠好）", short: "負面評價／建議", activeClass: "active-neg", badgeClass: "badge-neg", cardClass: "type-neg" },
@@ -1119,25 +1124,29 @@
       const TYPE_MAP = Object.fromEntries(TYPE_META.map(m => [m.value, m]));
       const DOMAIN_MAP = Object.fromEntries(DOMAIN_META.map(m => [m.value, m]));
 
-      // Application State
+      // Application State (Default: Table View prioritized!)
       const state = {
+        subjectId: "all",
+        unitId: "all",
         search: "",
         sourceCategory: "all",
         school: "all",
         types: new Set(),
         domains: new Set(),
         tags: new Set(),
-        tagMatchMode: "OR", // OR | AND
+        tagMatchMode: "OR",
         sortBy: "id",
-        viewMode: "cards", // cards | table
+        viewMode: "table", // 優先表格檢視
         collapseEvidence: false,
-        showAllSchoolsChart: false,
-        chartsVisible: true,
         activePreset: "all",
       };
 
       // DOM elements
       const elBadge = document.getElementById("datasetBadge");
+      const elSubjectSelect = document.getElementById("subjectSelect");
+      const elUnitSelect = document.getElementById("unitSelect");
+      const elSemanticPreview = document.getElementById("semanticPreview");
+      const elSemanticPreviewText = document.getElementById("semanticPreviewText");
       const elSearch = document.getElementById("searchInput");
       const elClearSearch = document.getElementById("btnClearSearch");
       const elSchoolSelect = document.getElementById("schoolSelect");
@@ -1168,12 +1177,56 @@
         return state.search.trim().split(/\s+/).filter(Boolean);
       }
 
-      function highlightText(text) {
+      // Check whether a record matches a catalog entry (strictly against summary + quote, avoiding school-name noise)
+      function matchesCatalogItem(rec, item) {
+        if (!item) return true;
+        const text = (rec.summary || "") + " " + (rec.quote || "");
+        const lower = text.toLowerCase();
+        for (const t of (item.terms || [])) {
+          if (lower.includes(t.toLowerCase())) return true;
+        }
+        for (const pat of (item.regexTerms || [])) {
+          try {
+            if (new RegExp(pat, "i").test(text)) return true;
+          } catch {}
+        }
+        return false;
+      }
+
+      function getActiveSemanticTerms() {
+        const terms = [];
+        if (state.subjectId !== "all" && SUBJECT_MAP[state.subjectId]) {
+          terms.push(...(SUBJECT_MAP[state.subjectId].terms || []));
+        }
+        if (state.unitId !== "all" && UNIT_MAP[state.unitId]) {
+          terms.push(...(UNIT_MAP[state.unitId].terms || []));
+        }
+        return Array.from(new Set(terms)).filter(t => t.length >= 2);
+      }
+
+      function highlightText(text, enableSemantic = true) {
         let html = escapeHtml(text);
+
+        // 1. Highlight semantic subject/unit related terms in soft blue
+        if (enableSemantic) {
+          const semTerms = getActiveSemanticTerms().sort((a, b) => b.length - a.length);
+          if (semTerms.length > 0) {
+            const semPattern = new RegExp("(" + semTerms.map(escapeRegExp).join("|") + ")", "gi");
+            html = html.replace(semPattern, '<mark class="mark-semantic">$1</mark>');
+          }
+        }
+
+        // 2. Highlight user keyword search in yellow
         const terms = getSearchTerms();
-        if (!terms.length) return html;
-        const pattern = new RegExp("(" + terms.map(escapeRegExp).join("|") + ")", "gi");
-        return html.replace(pattern, "<mark>$1</mark>");
+        if (terms.length > 0) {
+          // Avoid breaking HTML tags when highlighting
+          const kwPattern = new RegExp("(" + terms.map(escapeRegExp).join("|") + ")", "gi");
+          html = html.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, txt) => {
+            if (tag) return tag;
+            return txt.replace(kwPattern, "<mark>$1</mark>");
+          });
+        }
+        return html;
       }
 
       let toastTimer = null;
@@ -1184,8 +1237,23 @@
         toastTimer = setTimeout(() => elToast.classList.remove("show"), 2200);
       }
 
-      // Filtering engine (with optional excludeDimension for accurate dynamic counts)
+      // Filtering engine
       function matchesFilters(rec, exclude = null) {
+        // Subject / Unit semantic filter (if both selected, match EITHER so teachers never accidentally hit 0)
+        if (exclude !== "dept") {
+          const hasSub = state.subjectId !== "all";
+          const hasUnit = state.unitId !== "all";
+          if (hasSub && hasUnit) {
+            const mSub = matchesCatalogItem(rec, SUBJECT_MAP[state.subjectId]);
+            const mUnit = matchesCatalogItem(rec, UNIT_MAP[state.unitId]);
+            if (!mSub && !mUnit) return false;
+          } else if (hasSub) {
+            if (!matchesCatalogItem(rec, SUBJECT_MAP[state.subjectId])) return false;
+          } else if (hasUnit) {
+            if (!matchesCatalogItem(rec, UNIT_MAP[state.unitId])) return false;
+          }
+        }
+
         if (exclude !== "sourceCategory" && state.sourceCategory !== "all" && rec.source_category !== state.sourceCategory) {
           return false;
         }
@@ -1244,18 +1312,41 @@
         });
       }
 
-      // Initialize school dropdown & dataset badge
+      function populateGroupedSelect(selectEl, catalog, allLabel) {
+        const currentVal = selectEl.value || "all";
+        selectEl.innerHTML = `<option value="all">${escapeHtml(allLabel)}</option>`;
+        const groups = new Map();
+        for (const item of catalog) {
+          if (!groups.has(item.group)) groups.set(item.group, []);
+          groups.get(item.group).push(item);
+        }
+        for (const [gName, items] of groups.entries()) {
+          const og = document.createElement("optgroup");
+          og.label = gName;
+          for (const item of items) {
+            const count = ALL_RECORDS.filter(r => matchesCatalogItem(r, item)).length;
+            const opt = document.createElement("option");
+            opt.value = item.id;
+            opt.textContent = `${item.label}（相近約 ${count} 筆）`;
+            og.appendChild(opt);
+          }
+          selectEl.appendChild(og);
+        }
+        selectEl.value = currentVal;
+      }
+
       function initStaticUI() {
         const schoolsCount = new Set(ALL_RECORDS.map(r => r.school)).size;
         elBadge.textContent = `${schoolsCount} 份報告・${ALL_RECORDS.length} 筆紀錄`;
+
+        populateGroupedSelect(elSubjectSelect, SUBJECT_CATALOG, "全部學科（不限）");
+        populateGroupedSelect(elUnitSelect, UNIT_CATALOG, "全部科組（不限）");
 
         const schoolCounts = new Map();
         for (const r of ALL_RECORDS) {
           schoolCounts.set(r.school, (schoolCounts.get(r.school) || 0) + 1);
         }
-
-        const schoolNames = Array.from(schoolCounts.keys());
-        schoolNames.forEach(name => {
+        Array.from(schoolCounts.keys()).forEach(name => {
           const opt = document.createElement("option");
           opt.value = name;
           opt.textContent = `${name}（${schoolCounts.get(name)} 筆）`;
@@ -1263,7 +1354,30 @@
         });
       }
 
+      function renderSemanticPreview() {
+        const parts = [];
+        if (state.subjectId !== "all" && SUBJECT_MAP[state.subjectId]) {
+          const s = SUBJECT_MAP[state.subjectId];
+          const previewTerms = [...(s.terms || []), ...(s.regexTerms || []).map(x => x.replace(/\\b|\(\?<!文\)|\(\?!習\)/g, ""))];
+          parts.push(`<strong>學科「${escapeHtml(s.label)}」</strong>相近檢索詞：${escapeHtml(previewTerms.slice(0, 10).join("、"))}${previewTerms.length > 10 ? " 等" : ""}`);
+        }
+        if (state.unitId !== "all" && UNIT_MAP[state.unitId]) {
+          const u = UNIT_MAP[state.unitId];
+          const previewTerms = [...(u.terms || []), ...(u.regexTerms || []).map(x => x.replace(/\\b/g, ""))];
+          parts.push(`<strong>科組「${escapeHtml(u.label)}」</strong>相近檢索詞：${escapeHtml(previewTerms.slice(0, 10).join("、"))}${previewTerms.length > 10 ? " 等" : ""}`);
+        }
+
+        if (parts.length > 0) {
+          elSemanticPreviewText.innerHTML = parts.join(" &nbsp;|&nbsp; ") + (parts.length === 2 ? ' <span style="opacity:0.8">（同時選擇學科與科組時，顯示符合任一相近項目）</span>' : "");
+          elSemanticPreview.classList.add("visible");
+        } else {
+          elSemanticPreview.classList.remove("visible");
+        }
+      }
+
       function renderFilterChips() {
+        renderSemanticPreview();
+
         // Type chips
         const typeBase = ALL_RECORDS.filter(r => matchesFilters(r, "types"));
         elTypeChips.innerHTML = TYPE_META.map(m => {
@@ -1290,6 +1404,12 @@
 
         // Active pills
         const pills = [];
+        if (state.subjectId !== "all" && SUBJECT_MAP[state.subjectId]) {
+          pills.push({ label: `學科：${SUBJECT_MAP[state.subjectId].label}`, action: () => { state.subjectId = "all"; elSubjectSelect.value = "all"; } });
+        }
+        if (state.unitId !== "all" && UNIT_MAP[state.unitId]) {
+          pills.push({ label: `科組：${UNIT_MAP[state.unitId].label}`, action: () => { state.unitId = "all"; elUnitSelect.value = "all"; } });
+        }
         if (state.search.trim()) {
           pills.push({ label: `搜尋：${state.search.trim()}`, action: () => { state.search = ""; elSearch.value = ""; } });
         }
@@ -1323,15 +1443,12 @@
           elActivePills.appendChild(span);
         });
 
-        // Sync source category segment buttons
         document.querySelectorAll("#sourceCategoryControl .seg-btn").forEach(btn => {
           btn.classList.toggle("active", btn.dataset.cat === state.sourceCategory);
         });
-        // Sync preset buttons
         document.querySelectorAll(".preset-btn").forEach(btn => {
           btn.classList.toggle("active", btn.dataset.preset === state.activePreset);
         });
-        // Sync search clear button
         elClearSearch.classList.toggle("visible", state.search.length > 0);
       }
 
@@ -1354,90 +1471,6 @@
         document.getElementById("kpiNegReqSub").textContent = `負面建議 ${neg} 筆・評核要求 ${req} 筆`;
       }
 
-      function renderCharts(filtered) {
-        // 1. Domain x Type stacked bars
-        const elDomType = document.getElementById("chartDomainType");
-        const maxDom = Math.max(1, ...DOMAIN_META.map(d => filtered.filter(r => r.domain === d.value).length));
-
-        elDomType.innerHTML = DOMAIN_META.map(d => {
-          const rows = filtered.filter(r => r.domain === d.value);
-          const pos = rows.filter(r => r.type === "做得好").length;
-          const req = rows.filter(r => r.type === "評核要求").length;
-          const neg = rows.filter(r => r.type === "做得不夠好").length;
-          const tot = rows.length;
-
-          const segHtml = [
-            { t: "做得好", c: pos, color: "var(--pos)" },
-            { t: "評核要求", c: req, color: "var(--req)" },
-            { t: "做得不夠好", c: neg, color: "var(--neg)" },
-          ].filter(s => s.c > 0).map(s => {
-            const w = (s.c / maxDom) * 100;
-            return `<div class="stacked-seg" style="width:${w}%;background:${s.color}" data-chart-domain="${escapeHtml(d.value)}" data-chart-type="${escapeHtml(s.t)}" title="${escapeHtml(d.value)}｜${escapeHtml(s.t)}：${s.c} 筆（點擊篩選）">${s.c >= 4 ? s.c : ""}</div>`;
-          }).join("");
-
-          return `
-            <div class="stacked-row">
-              <div class="stacked-meta">
-                <span>${escapeHtml(d.value)}</span>
-                <span>${tot} 筆（正 ${pos} / 要 ${req} / 負 ${neg}）</span>
-              </div>
-              <div class="stacked-track">${segHtml || '<span style="font-size:0.75rem;color:var(--ink-muted);padding:2px 8px;">0 筆</span>'}</div>
-            </div>
-          `;
-        }).join("");
-
-        // 2. Sub-themes chart
-        const elChartTags = document.getElementById("chartTags");
-        const tagCounts = TAG_ORDER.map(tag => ({
-          tag,
-          count: filtered.filter(r => (r.tags || []).includes(tag)).length,
-        })).sort((a, b) => b.count - a.count);
-
-        const maxTag = Math.max(1, ...tagCounts.map(t => t.count));
-        elChartTags.innerHTML = tagCounts.map(item => {
-          const pct = (item.count / maxTag) * 100;
-          const sel = state.tags.has(item.tag) ? "selected" : "";
-          return `
-            <div class="hbar-item ${sel}" data-chart-tag="${escapeHtml(item.tag)}" title="點擊切換主題：${escapeHtml(item.tag)}">
-              <div class="hbar-label">${escapeHtml(item.tag)}</div>
-              <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%"></div></div>
-              <div class="hbar-val">${item.count}</div>
-            </div>
-          `;
-        }).join("");
-
-        // 3. Schools chart
-        const elChartSchools = document.getElementById("chartSchools");
-        const sMap = new Map();
-        for (const r of filtered) {
-          sMap.set(r.school, (sMap.get(r.school) || 0) + 1);
-        }
-        const schoolList = Array.from(sMap.entries()).sort((a, b) => b[1] - a[1]);
-        const shownSchools = state.showAllSchoolsChart ? schoolList : schoolList.slice(0, 10);
-        const maxSchool = Math.max(1, ...(schoolList.length ? schoolList.map(s => s[1]) : [1]));
-
-        const btnToggleAllSchools = document.getElementById("btnToggleAllSchools");
-        btnToggleAllSchools.textContent = state.showAllSchoolsChart ? "僅顯示前 10" : `顯示全部 (${schoolList.length})`;
-        btnToggleAllSchools.style.display = schoolList.length > 10 ? "inline" : "none";
-
-        if (!shownSchools.length) {
-          elChartSchools.innerHTML = '<div style="font-size:0.82rem;color:var(--ink-muted);padding:12px 0;">目前無符合條件的學校資料</div>';
-        } else {
-          elChartSchools.innerHTML = shownSchools.map(([name, count]) => {
-            const pct = (count / maxSchool) * 100;
-            const shortName = name.replace(/（[A-Za-z].*?）$/, "");
-            const sel = state.school === name ? "selected" : "";
-            return `
-              <div class="hbar-item ${sel}" data-chart-school="${escapeHtml(name)}" title="${escapeHtml(name)}（點擊鎖定此校）">
-                <div class="hbar-label">${escapeHtml(shortName)}</div>
-                <div class="hbar-track"><div class="hbar-fill school-fill" style="width:${pct}%"></div></div>
-                <div class="hbar-val">${count}</div>
-              </div>
-            `;
-          }).join("");
-        }
-      }
-
       function renderResults(filtered) {
         elResultsCount.innerHTML = `顯示 <span>${filtered.length}</span> 筆符合條件的紀錄（共 ${ALL_RECORDS.length} 筆）`;
 
@@ -1445,7 +1478,7 @@
           elResultsContainer.innerHTML = `
             <div class="empty-state">
               <h3>找不到符合目前條件的紀錄</h3>
-              <p>建議嘗試清除部分篩選條件、改用「符合任一 (OR)」多標籤比對，或更換搜尋關鍵字。</p>
+              <p>建議嘗試清除部分篩選條件、更換相近學科／科組，或改用「符合任一 (OR)」多標籤比對。</p>
               <button type="button" class="btn btn-outline" id="btnEmptyReset">重設全部篩選</button>
             </div>
           `;
@@ -1457,18 +1490,35 @@
           const rowsHtml = filtered.map(r => {
             const tMeta = TYPE_MAP[r.type];
             const dMeta = DOMAIN_MAP[r.domain];
+            const isIar = r.source_category === "教育局視學周年報告";
             return `
               <tr>
-                <td><span class="badge badge-id">${escapeHtml(r.id)}</span></td>
-                <td style="min-width:150px;font-weight:600;">
-                  <button type="button" class="school-btn" style="font-size:0.84rem;" data-pick-school="${escapeHtml(r.school)}">${highlightText(r.school)}</button>
+                <td style="white-space:nowrap;">
+                  <span class="badge badge-id">${escapeHtml(r.id)}</span>
                 </td>
-                <td><span class="badge ${dMeta.badgeClass}">${escapeHtml(r.domain)}</span></td>
-                <td><span class="badge ${tMeta.badgeClass}">${escapeHtml(tMeta.short)}</span></td>
-                <td style="min-width:280px;">${highlightText(r.summary)}</td>
-                <td style="min-width:220px;font-size:0.78rem;color:var(--ink-secondary);">
-                  <div style="font-weight:600;">${escapeHtml(r.page_ref || "")}</div>
-                  <div>${highlightText(r.quote || r.evidence)}</div>
+                <td style="min-width:165px;font-weight:600;">
+                  <button type="button" class="school-btn" style="font-size:0.84rem;" data-pick-school="${escapeHtml(r.school)}" title="點擊只看此校">${highlightText(r.school, false)}</button>
+                  ${isIar ? '<div style="margin-top:4px;"><span class="badge badge-iar">視學周年報告</span></div>' : ""}
+                </td>
+                <td style="white-space:nowrap;">
+                  <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-start;">
+                    <span class="badge ${dMeta.badgeClass}">${escapeHtml(r.domain)}</span>
+                    <span class="badge ${tMeta.badgeClass}">${escapeHtml(tMeta.short)}</span>
+                  </div>
+                </td>
+                <td style="min-width:320px;line-height:1.68;">
+                  <div>${highlightText(r.summary, true)}</div>
+                  <div class="card-tags" style="margin-top:7px;">
+                    ${(r.tags || []).map(tag => `<button type="button" class="mini-tag" data-pick-tag="${escapeHtml(tag)}"># ${escapeHtml(tag)}</button>`).join("")}
+                  </div>
+                </td>
+                <td style="min-width:240px;font-size:0.79rem;color:var(--ink-secondary);">
+                  <div style="font-weight:600;color:var(--ink);">${escapeHtml(r.page_ref || "")}</div>
+                  <div style="font-size:0.74rem;color:var(--ink-muted);margin-bottom:4px;">${escapeHtml(r.source_file || "")}</div>
+                  <div class="${state.collapseEvidence ? "table-quote-hidden" : ""}" style="line-height:1.55;">${highlightText(r.quote || r.evidence, true)}</div>
+                  <div style="margin-top:6px;">
+                    <button type="button" class="link-btn" data-copy-id="${escapeHtml(r.id)}">複製此條</button>
+                  </div>
                 </td>
               </tr>
             `;
@@ -1481,9 +1531,8 @@
                   <tr>
                     <th>編號</th>
                     <th>學校／報告</th>
-                    <th>範疇</th>
-                    <th>評價類型</th>
-                    <th>重點摘要</th>
+                    <th>範疇與評價</th>
+                    <th>重點摘要與主題標籤</th>
                     <th>原文證據溯源</th>
                   </tr>
                 </thead>
@@ -1506,7 +1555,7 @@
           return `
             <article class="record-card ${tMeta.cardClass}">
               <div class="card-head">
-                <button type="button" class="school-btn" data-pick-school="${escapeHtml(r.school)}" title="點擊只顯示此校紀錄">${highlightText(r.school)}</button>
+                <button type="button" class="school-btn" data-pick-school="${escapeHtml(r.school)}" title="點擊只顯示此校紀錄">${highlightText(r.school, false)}</button>
                 <div class="card-badges">
                   <span class="badge badge-id">${escapeHtml(r.id)}</span>
                   ${isIar ? '<span class="badge badge-iar">視學周年報告</span>' : ""}
@@ -1515,7 +1564,7 @@
                 </div>
               </div>
 
-              <p class="card-summary">${highlightText(r.summary)}</p>
+              <p class="card-summary">${highlightText(r.summary, true)}</p>
 
               <div class="card-tags">${tagsHtml}</div>
 
@@ -1523,7 +1572,7 @@
                 <div class="evidence-meta">
                   <span>📄 ${escapeHtml(r.source_file || "來源報告")} ｜ ${escapeHtml(r.page_ref || "頁碼見原文")}</span>
                 </div>
-                <div class="evidence-quote">${highlightText(r.quote || r.evidence)}</div>
+                <div class="evidence-quote">${highlightText(r.quote || r.evidence, true)}</div>
               </div>
 
               <div class="card-foot">
@@ -1541,11 +1590,12 @@
         const filtered = getFilteredRecords();
         renderFilterChips();
         renderKPIs(filtered);
-        renderCharts(filtered);
         renderResults(filtered);
       }
 
       function resetAllFilters() {
+        state.subjectId = "all";
+        state.unitId = "all";
         state.search = "";
         state.sourceCategory = "all";
         state.school = "all";
@@ -1553,12 +1603,16 @@
         state.domains.clear();
         state.tags.clear();
         state.activePreset = "all";
+        elSubjectSelect.value = "all";
+        elUnitSelect.value = "all";
         elSearch.value = "";
         elSchoolSelect.value = "all";
         renderAll();
       }
 
       function applyPreset(preset) {
+        state.subjectId = "all";
+        state.unitId = "all";
         state.search = "";
         state.sourceCategory = "all";
         state.school = "all";
@@ -1566,6 +1620,8 @@
         state.domains.clear();
         state.tags.clear();
         state.activePreset = preset;
+        elSubjectSelect.value = "all";
+        elUnitSelect.value = "all";
         elSearch.value = "";
         elSchoolSelect.value = "all";
 
@@ -1657,6 +1713,26 @@
       }
 
       // Event Bindings
+      elSubjectSelect.addEventListener("change", () => {
+        state.subjectId = elSubjectSelect.value;
+        state.activePreset = "";
+        renderAll();
+      });
+
+      elUnitSelect.addEventListener("change", () => {
+        state.unitId = elUnitSelect.value;
+        state.activePreset = "";
+        renderAll();
+      });
+
+      document.getElementById("btnClearDept").addEventListener("click", () => {
+        state.subjectId = "all";
+        state.unitId = "all";
+        elSubjectSelect.value = "all";
+        elUnitSelect.value = "all";
+        renderAll();
+      });
+
       elSearch.addEventListener("input", () => {
         state.search = elSearch.value;
         state.activePreset = "";
@@ -1735,56 +1811,6 @@
 
       document.getElementById("btnResetAll").addEventListener("click", resetAllFilters);
 
-      // Chart click interactions
-      document.getElementById("chartDomainType").addEventListener("click", e => {
-        const seg = e.target.closest(".stacked-seg");
-        if (!seg) return;
-        const dom = seg.dataset.chartDomain;
-        const typ = seg.dataset.chartType;
-        if (state.domains.size === 1 && state.domains.has(dom) && state.types.size === 1 && state.types.has(typ)) {
-          state.domains.clear();
-          state.types.clear();
-        } else {
-          state.domains.clear();
-          state.types.clear();
-          state.domains.add(dom);
-          state.types.add(typ);
-        }
-        state.activePreset = "";
-        renderAll();
-      });
-
-      document.getElementById("chartTags").addEventListener("click", e => {
-        const item = e.target.closest(".hbar-item");
-        if (!item) return;
-        const tag = item.dataset.chartTag;
-        if (state.tags.has(tag)) state.tags.delete(tag);
-        else state.tags.add(tag);
-        state.activePreset = "";
-        renderAll();
-      });
-
-      document.getElementById("chartSchools").addEventListener("click", e => {
-        const item = e.target.closest(".hbar-item");
-        if (!item) return;
-        const school = item.dataset.chartSchool;
-        state.school = state.school === school ? "all" : school;
-        elSchoolSelect.value = state.school;
-        state.activePreset = "";
-        renderAll();
-      });
-
-      document.getElementById("btnToggleAllSchools").addEventListener("click", () => {
-        state.showAllSchoolsChart = !state.showAllSchoolsChart;
-        renderCharts(getFilteredRecords());
-      });
-
-      document.getElementById("btnToggleCharts").addEventListener("click", () => {
-        state.chartsVisible = !state.chartsVisible;
-        document.getElementById("chartsGrid").classList.toggle("hidden", !state.chartsVisible);
-        document.getElementById("btnToggleCharts").textContent = state.chartsVisible ? "隱藏圖表" : "顯示圖表";
-      });
-
       // Results controls
       document.getElementById("sortSelect").addEventListener("change", e => {
         state.sortBy = e.target.value;
@@ -1797,13 +1823,6 @@
         renderResults(getFilteredRecords());
       });
 
-      document.getElementById("viewCardsBtn").addEventListener("click", () => {
-        state.viewMode = "cards";
-        document.getElementById("viewCardsBtn").classList.add("active");
-        document.getElementById("viewTableBtn").classList.remove("active");
-        renderResults(getFilteredRecords());
-      });
-
       document.getElementById("viewTableBtn").addEventListener("click", () => {
         state.viewMode = "table";
         document.getElementById("viewTableBtn").classList.add("active");
@@ -1811,7 +1830,14 @@
         renderResults(getFilteredRecords());
       });
 
-      // Card delegated interactions
+      document.getElementById("viewCardsBtn").addEventListener("click", () => {
+        state.viewMode = "cards";
+        document.getElementById("viewCardsBtn").classList.add("active");
+        document.getElementById("viewTableBtn").classList.remove("active");
+        renderResults(getFilteredRecords());
+      });
+
+      // Delegated interactions for both Table & Cards
       elResultsContainer.addEventListener("click", e => {
         const schoolBtn = e.target.closest("[data-pick-school]");
         if (schoolBtn) {
